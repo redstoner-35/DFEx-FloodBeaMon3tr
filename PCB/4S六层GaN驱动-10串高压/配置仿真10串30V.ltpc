@@ -118,7 +118,7 @@
       <OutputLCFilterSensingIsHybrid>False</OutputLCFilterSensingIsHybrid>
       <UsesRemoteSenseScheme>False</UsesRemoteSenseScheme>
       <Cth>1E-08</Cth>
-      <Cthp>5.1E-10</Cthp>
+      <Cthp>6.8E-10</Cthp>
       <Rth>8450</Rth>
       <RfbTopActual>60400</RfbTopActual>
       <RfbBotActual>2100</RfbBotActual>
@@ -140,7 +140,7 @@
       <RsenseWidth>3.2</RsenseWidth>
       <RsenseHeight>0.65</RsenseHeight>
       <RsenseFilterR>51</RsenseFilterR>
-      <RsenseFilterC>4.7E-09</RsenseFilterC>
+      <RsenseFilterC>5.6E-09</RsenseFilterC>
       <SenseC>4.7E-08</SenseC>
       <SenseRp>51000</SenseRp>
       <SenseRs>37000</SenseRs>
@@ -240,7 +240,7 @@
       <NumFetsControlStage2>1</NumFetsControlStage2>
       <NumFetsSyncStage2>1</NumFetsSyncStage2>
       <Efficiency>0.9754</Efficiency>
-      <VoutRipplePercent>0.0008119222</VoutRipplePercent>
+      <VoutRipplePercent>0.0059949594</VoutRipplePercent>
       <LossCurveA2>0.0053887634</LossCurveA2>
       <LossCurveA1>0.4402225506</LossCurveA1>
       <LossCurveA0>9.2353254412</LossCurveA0>
