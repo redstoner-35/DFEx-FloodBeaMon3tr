@@ -104,46 +104,6 @@ DItemRevisionGUID=
 GenerateClassCluster=0
 DocumentUniqueId=
 
-[GeneratedDocument1]
-DocumentPath=Project Outputs for 10µÆ8080Í­»ù°å\8080-10´®3V.EXTREP
-DItemRevisionGUID=
-
-[GeneratedDocument2]
-DocumentPath=Project Outputs for 10µÆ8080Í­»ù°å\8080-10´®3V.REP
-DItemRevisionGUID=
-
-[GeneratedDocument3]
-DocumentPath=Project Outputs for 10µÆ8080Í­»ù°å\8080-10´®3V.RUL
-DItemRevisionGUID=
-
-[GeneratedDocument4]
-DocumentPath=Project Outputs for 10µÆ8080Í­»ù°å\8080-10´®3V_Copper_Signal_Top.gbr
-DItemRevisionGUID=
-
-[GeneratedDocument5]
-DocumentPath=Project Outputs for 10µÆ8080Í­»ù°å\8080-10´®3V_Keep-out.gbr
-DItemRevisionGUID=
-
-[GeneratedDocument6]
-DocumentPath=Project Outputs for 10µÆ8080Í­»ù°å\8080-10´®3V_Legend_Top.gbr
-DItemRevisionGUID=
-
-[GeneratedDocument7]
-DocumentPath=Project Outputs for 10µÆ8080Í­»ù°å\8080-10´®3V_Pads_Bot.gbr
-DItemRevisionGUID=
-
-[GeneratedDocument8]
-DocumentPath=Project Outputs for 10µÆ8080Í­»ù°å\8080-10´®3V_Pads_Top.gbr
-DItemRevisionGUID=
-
-[GeneratedDocument9]
-DocumentPath=Project Outputs for 10µÆ8080Í­»ù°å\8080-10´®3V_Paste_Top.gbr
-DItemRevisionGUID=
-
-[GeneratedDocument10]
-DocumentPath=Project Outputs for 10µÆ8080Í­»ù°å\8080-10´®3V_Soldermask_Top.gbr
-DItemRevisionGUID=
-
 [Configuration1]
 Name=Default Configuration
 ParameterCount=0

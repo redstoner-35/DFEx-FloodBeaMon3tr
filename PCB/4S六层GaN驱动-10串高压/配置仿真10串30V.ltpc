@@ -239,12 +239,12 @@
       <ThetaJXSyncStage1>0.2</ThetaJXSyncStage1>
       <NumFetsControlStage2>1</NumFetsControlStage2>
       <NumFetsSyncStage2>1</NumFetsSyncStage2>
-      <Efficiency>0.9754</Efficiency>
+      <Efficiency>0.9758</Efficiency>
       <VoutRipplePercent>0.0059949594</VoutRipplePercent>
       <LossCurveA2>0.0053887634</LossCurveA2>
-      <LossCurveA1>0.4402225506</LossCurveA1>
-      <LossCurveA0>9.2353254412</LossCurveA0>
-      <LossCurveR2>0.9964280034</LossCurveR2>
+      <LossCurveA1>0.425465179</LossCurveA1>
+      <LossCurveA0>9.1411836462</LossCurveA0>
+      <LossCurveR2>0.9962560095</LossCurveR2>
       <IlimMax>0.075</IlimMax>
       <InputLCFilterEnabled>False</InputLCFilterEnabled>
       <NumCf_in>1</NumCf_in>
@@ -260,9 +260,9 @@
       <InductorCost>5.54</InductorCost>
       <CeramicCapacitorCost>3.36791</CeramicCapacitorCost>
       <RgUp_ControlStage1>1.5</RgUp_ControlStage1>
-      <RgDn_ControlStage1>1</RgDn_ControlStage1>
+      <RgDn_ControlStage1>0.5</RgDn_ControlStage1>
       <RgUp_SyncStage1>1.5</RgUp_SyncStage1>
-      <RgDn_SyncStage1>1</RgDn_SyncStage1>
+      <RgDn_SyncStage1>0.5</RgDn_SyncStage1>
       <PartFamily>Switching Regulator</PartFamily>
     </OutputRailData>
   </OutputRailDatas>
