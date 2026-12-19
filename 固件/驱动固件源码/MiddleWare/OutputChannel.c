@@ -7,6 +7,13 @@
 Pause功能。同时该文件负责完成DCDC输出模块的配置和自我测试。
 
 **	History:
+				2026年12月18日 13:58
+													   1.对设置电流补偿参数的预处理条件编译模块进行优化，
+														   在用户输入0补偿值的时候输出额外的提示提醒用户。
+														 2.在本文件的预处理模块输出前部增加前缀用于提醒
+															 用户该模块发生事件或者警告。
+
+
 				2026年4月28日 14:40
 														 1.针对4S输入的固件调整系统的预充DAC参数。
 														 2.修改爆闪模式的下判定输出暂停成功的电压至24V适配
@@ -62,10 +69,19 @@ Pause功能。同时该文件负责完成DCDC输出模块的配置和自我测试。
 
 //根据电流补偿值参数自动判断并应用补偿系数的自动定义
 #ifdef CurrentCompFactor
-	#define OCCurrentCompVal (100+CurrentCompFactor)  //输出通道电流补偿值计算
+  #if (CurrentCompFactor == 0)
+	  #define OCCurrentCompVal 100
+    #message "[OCFSM]Zero Compensate Factor(for output channel current synth)has been entered."
+		#message "[OCFSM]Output Current Compensate will be disabled and Output current might be inaccurate."
+    #message "[OCFSM]In this case,you need to verify the output current to avoid destroy your LED."
+  #else
+    //非0补偿值，应用结果
+    #define OCCurrentCompVal (100+CurrentCompFactor)  //输出通道电流补偿值计算
+  #endif
 #else
-  #warning "No Current Compensate Factor(for output channel current synth)has been entered!"
-	#warning "Program will use default value without any compensation. Output current will be inaccurate!"
+  #warning "[OCFSM]No Current Compensate Factor(for output channel current synth)has been entered!"
+	#warning "[OCFSM]Program will use default value without any compensation. Output current might be inaccurate!"
+  #warning "[OCFSM]In this case,you need to verify the output current to avoid destroy your LED."
   #define OCCurrentCompVal 100
 #endif
 
@@ -88,8 +104,8 @@ Pause功能。同时该文件负责完成DCDC输出模块的配置和自我测试。
 
 #if (OCCurrentCompVal < 90 | OCCurrentCompVal >110)
 	//检测电流补偿值参数异常的自动判断，禁止修改以免程序异常！
-  #error "Error : Illegal Current Compensate Factor for output channel current synth!"
-	#error "You should put -10 to 10(including zero) into <CurrentCompFactor> define!"
+  #error "[OCFSM]Error : Illegal Current Compensate Factor for output channel current synth!"
+	#error "[OCFSM]You should put -10 to 10(including zero) into <CurrentCompFactor> define!"
 #endif
 
 #if (OneLumenCVDACVal>CVPreChargeDACVal)
@@ -103,15 +119,15 @@ Pause功能。同时该文件负责完成DCDC输出模块的配置和自我测试。
 #endif
 
 #if (StrobeHaltCVDACVal <0 | StrobeHaltCVDACVal > 2399)
-   #error "Error 009: Invalid CV PWMDAC Output Config Value for Strobe Mode Halt Output!"
+   #error "[OCFSM]Error 009: Invalid CV PWMDAC Output Config Value for Strobe Mode Halt Output!"
 #endif
 
 #if (OneLumenCVDACVal < 0 | OneLumenCVDACVal > 2399)
-   #error "Error 009: Invalid CV PWMDAC Output Config Value for One Lumen(Ultra Low mode)Output!"
+   #error "[OCFSM]Error 009: Invalid CV PWMDAC Output Config Value for One Lumen(Ultra Low mode)Output!"
 #endif
 
 #if (CVPreChargeDACVal < 0 | CVPreChargeDACVal > 2399)
-   #error "Error 00A: Invalid CV PWMDAC Output Config Value for System StartUp!"
+   #error "[OCFSM]Error 00A: Invalid CV PWMDAC Output Config Value for System StartUp!"
 #endif
 
 /****************************************************************************/

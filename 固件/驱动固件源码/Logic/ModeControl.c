@@ -654,8 +654,6 @@ void ModeFSMInit(void)
 	//无法找到无极调光数值，挡位数据损毁，报错
   else ReportError(Fault_RampConfigError);
 	//复位变量和一部分模块
-	DisplayLockedTIM=0;
-	IsSlowFading=0;
 	SetupFSMState=SetupMenu_InACT;            //复位设置状态机
 	RampDIVCNT=RampAdjustDividingFactor; 			//复位分频计数器	
 	}	

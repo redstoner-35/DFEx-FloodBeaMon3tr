@@ -108,8 +108,7 @@ void delay_ms(int ms)
 		while(!(TCON&0x20)&&!IsT0OVF); //等待直到T0溢出
 		//计时结束，准备进行下一轮
 		TCON&=0xCF; //清除溢出标记位，关闭定时器
-		repcounter--; //重复次数-1
 		}
-	while(repcounter);
+	while(--repcounter);
 	}
 /*************************  End Of File  ***********************/

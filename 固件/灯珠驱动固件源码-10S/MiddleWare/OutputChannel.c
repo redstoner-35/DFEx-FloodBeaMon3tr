@@ -7,7 +7,12 @@
 Pause功能。同时该文件负责完成DCDC输出模块的配置和自我测试。
 
 **	History:
-
+				2026年12月18日 13:58
+													   1.对设置电流补偿参数的预处理条件编译模块进行优化，
+														   在用户输入0补偿值的时候输出额外的提示提醒用户。
+														 2.在本文件的预处理模块输出前部增加前缀用于提醒
+															 用户该模块发生事件或者警告。
+															 
 				2026年10月27日 08:27   
 														 1.适配硬件更改，修改预充CV PWMDAC数值的计算表达式
 														   至((((444594000UL-(1092000UL*x))/43225)*24UL)
@@ -79,23 +84,32 @@ Pause功能。同时该文件负责完成DCDC输出模块的配置和自我测试。
 
 //根据电流补偿值参数自动判断并应用补偿系数的自动定义
 #ifdef CurrentCompFactor
-	#define OCCurrentCompVal (100+CurrentCompFactor)  //输出通道电流补偿值计算
+  #if (CurrentCompFactor == 0)
+	  #define OCCurrentCompVal 100
+    #message "[OCFSM]Zero Compensate Factor(for output channel current synth)has been entered."
+		#message "[OCFSM]Output Current Compensate will be disabled and Output current might be inaccurate."
+    #message "[OCFSM]In this case,you need to verify the output current to avoid destroy your LED."
+  #else
+    //非0补偿值，应用结果
+    #define OCCurrentCompVal (100+CurrentCompFactor)  //输出通道电流补偿值计算
+  #endif
 #else
-  #warning "No Current Compensate Factor(for output channel current synth)has been entered!"
-	#warning "Program will use default value without any compensation. Output current will be inaccurate!"
+  #warning "[OCFSM]No Current Compensate Factor(for output channel current synth)has been entered!"
+	#warning "[OCFSM]Program will use default value without any compensation. Output current might be inaccurate!"
+  #warning "[OCFSM]In this case,you need to verify the output current to avoid destroy your LED."
   #define OCCurrentCompVal 100
 #endif
 
 //根据LED特性计算PWMDAC在1LM挡位运行时的输出整定
 #if defined(USING_LED_FV8011I)	
 	//PWMDAC在1流明挡位下的预充电压(LSB=0.1V，NBT160特殊判定，需要提高输出电压)
-	#define OneLumenOut 250
+	#define OneLumenOut 247
 #elif ( defined(USING_LED_FV7212D) | defined(USING_LED_SFT90X) )
-	//PWMDAC在1流明挡位下的预充电压(LSB=0.1V，垂直核心因为Vf高需要20VV才能有足够的亮度)
-	#define OneLumenOut 248 
+	//PWMDAC在1流明挡位下的预充电压(LSB=0.1V，垂直核心因为Vf高需要24.8V才能有足够的亮度)
+	#define OneLumenOut 246 
 #else 
-	//PWMDAC在1流明挡位下的预充电压(LSB=0.1V，其余灯珠默认使用19.4V)
-  #define OneLumenOut 247 	
+	//PWMDAC在1流明挡位下的预充电压(LSB=0.1V，其余灯珠默认使用24.4V)
+  #define OneLumenOut 244 	
 #endif
 	
 /*自动计算系统PWMDAC的预充配置数值，请勿修改！！！！*/	
@@ -105,8 +119,8 @@ Pause功能。同时该文件负责完成DCDC输出模块的配置和自我测试。
 
 #if (OCCurrentCompVal < 90 | OCCurrentCompVal >110)
 	//检测电流补偿值参数异常的自动判断，禁止修改以免程序异常！
-  #error "Error : Illegal Current Compensate Factor for output channel current synth!"
-	#error "You should put -10 to 10(including zero) into <CurrentCompFactor> define!"
+  #error "[OCFSM]Error : Illegal Current Compensate Factor for output channel current synth!"
+	#error "[OCFSM]You should put -10 to 10(including zero) into <CurrentCompFactor> define!"
 #endif
 
 #if (OneLumenCVDACVal>CVPreChargeDACVal)
@@ -120,15 +134,15 @@ Pause功能。同时该文件负责完成DCDC输出模块的配置和自我测试。
 #endif
 
 #if (StrobeHaltCVDACVal <0 | StrobeHaltCVDACVal > 2399)
-   #error "Error 009: Invalid CV PWMDAC Output Config Value for Strobe Mode Halt Output!"
+   #error "[OCFSM]Error 009: Invalid CV PWMDAC Output Config Value for Strobe Mode Halt Output!"
 #endif
 
 #if (OneLumenCVDACVal < 0 | OneLumenCVDACVal > 2399)
-   #error "Error 009: Invalid CV PWMDAC Output Config Value for One Lumen(Ultra Low mode)Output!"
+   #error "[OCFSM]Error 009: Invalid CV PWMDAC Output Config Value for One Lumen(Ultra Low mode)Output!"
 #endif
 
 #if (CVPreChargeDACVal < 0 | CVPreChargeDACVal > 2399)
-   #error "Error 00A: Invalid CV PWMDAC Output Config Value for System StartUp!"
+   #error "[OCFSM]Error 00A: Invalid CV PWMDAC Output Config Value for System StartUp!"
 #endif
 
 /****************************************************************************/

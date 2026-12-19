@@ -157,7 +157,9 @@
 
 #elif defined(USING_LED_FV8011I)
 	#message "LED Type : DFEx-Super LED+ FV8011I"
-	#message "LED Current : 34.0A"	
+	#message "LED Current : 32.3A"	
+	#message "Note: FV8011I for GT-X2-Ultra will limit the ECO mode to 20Amps for"
+	#message "      much higher efficiency and cooler."
 
 #else
 	#message "LED Type : Unknown LED"
@@ -653,10 +655,7 @@ void ModeFSMInit(void)
 	//无法找到无极调光数值，挡位数据损毁，报错
   else ReportError(Fault_RampConfigError);
 	//复位变量和一部分模块
-	DisplayLockedTIM=0;
-	IsSlowFading=0;
 	IsBatteryNearDrained=0;
-	HoldChangeGearTIM=0;
 	SetupFSMState=SetupMenu_InACT;            //复位设置状态机
 	RampDIVCNT=RampAdjustDividingFactor; 			//复位分频计数器	
 	}	

@@ -76,7 +76,7 @@
 //自己开的8080 NBT160
 #elif defined(USING_LED_FV8011I)
 
-  #define TurboICCMAX 34000
+  #define TurboICCMAX 32300
 
 //安全保护机制，请勿修改！！！！
 #else
@@ -98,9 +98,14 @@
 
 #elif defined(TurboICCMAX)
   
-	#if (defined(USING_LED_FV8011I)|defined(USING_LED_N7270HP))
-	   //使用FV7011I或者N7270灯珠，ECO模式限制为25A
-      #define ECOTurboICCMAX 25000
+	#if (defined(USING_LED_FV8011I))
+			//使用FV8011I灯珠，ECO模式设置为灯珠建议的甜点(20A总电流 10灯X2U 7万多LM左右)
+      #define ECOTurboICCMAX 20000	
+			
+	#elif (defined(USING_LED_N7270HP))
+	   //使用N7270灯珠，ECO模式限制为24.5A
+      #define ECOTurboICCMAX 24500
+		  
   #elif (TurboICCMAX < 32000UL)
 	   //极亮电流小于32A模式下的电流定义
      #define ECOTurboICCMAX TurboICCMAX-7500

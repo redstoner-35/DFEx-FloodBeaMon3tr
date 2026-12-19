@@ -61,7 +61,7 @@
 #define ILEDConstantGlowMin 4400 //降档系统内的低温温控的常亮电流设置(mA)
 #define ILEDConstantGlowMinOverHeat 2000 //过热后普通挡位的常亮电流值(mA)
 #define ILEDConstantGlowMinTurbo 9500 //降档系统内的极亮温控的常亮电流设置(mA)
-#define ILEDConstantGlowMinECOTurbo 6500 //降档系统内的极亮温控（ECO模式）的常亮电流设置(mA)
+#define ILEDConstantGlowMinECOTurbo 7500 //降档系统内的极亮温控（ECO模式）的常亮电流设置(mA)
 
 //温度配置
 #define ForceOffTemp 80 //过热关机温度

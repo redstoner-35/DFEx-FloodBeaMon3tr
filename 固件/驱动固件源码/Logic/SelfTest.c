@@ -6,6 +6,10 @@
 以及错误管理和错误汇报功能，同时该函数实现极亮挡位的自适应MPPT以保护低性能电池。
 
 **	History:
+				2026年12月18日 13:58
+													   1.调整触发输入过载报告的条件，移除电池电压限制。
+
+
 				2026年4月28日 14:40
 														 1.针对8串灯珠输出修改系统进行输出异常（如短路，开
 															 路和输出过载）的判定条件匹配对应的灯珠
@@ -143,9 +147,9 @@ void InputLimitedDetect(void)
 	IsOutputAllowedToRise=1;   //本次AD运算完成，允许执行一次MPPT电流上升
 
 	//输入MPPT限流监测		
-	if(Data.RawBattVolt<BeforeRawBattVolt||(Data.FBInjectVolt<0.1&&Data.RawBattVolt<14.2&&Data.OutputVoltage>22))
+	if(Data.RawBattVolt<BeforeRawBattVolt||(Data.FBInjectVolt<0.1&&Data.OutputVoltage>22))
 		{
-		//电池总电压低于14.4V，FB注入运放输出拉到负轨且输出大于24V以及压降过大检测触发，说明输入限流触发
+		//FB注入运放输出拉到负轨且输出大于24V以及压降过大检测触发，说明输入限流触发
 	  IsInputLimited=1; 
 		}
 	//成功置起MPPT标志位且不满足以上条件，输入限流解除
