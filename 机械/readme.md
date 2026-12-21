@@ -8,9 +8,9 @@
 
 ### 使用到的标准件
 
-+ 光杯和玻璃：复用[飘落396](https://space.bilibili.com/694332529?spm_id_from=333.337.0.0)自己的PL-3产品的光杯和玻璃。可以在b站私信联系他购买。如果财力雄厚，也可以在淘宝[古洛玻璃](https://item.taobao.com/item.htm?abbucket=5&id=565284568813&loginBonus=1&mi_id=0000wv-jqoFGcrNCqc30MfUXbwNn-lrekjVJ7Rg5hL-v9zE&ns=1&priceTId=213e071b17872972475898593e122e&spm=a21n57.sem.item.1.484b39031VG9ZU&utparam=%7B%22aplus_abtest%22%3A%22c56a98303839f0a907a2dd318c9d184f%22%7D&xxc=taobaoSearch)让玻璃厂按照要求定做前部玻璃。并且联系淘宝[宏广照明](https://shop62447845.taobao.com/category.htm?spm=pc_detail.30350276.shop_block.dshopinfo.351f7dd6hhNBdb)按照项目机械部分文件夹中的[光杯尺寸图](/%E5%85%89%E5%AD%A6%E7%9B%B8%E5%85%B3%E6%96%87%E4%BB%B6/%E5%85%89%E6%9D%AF%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg)定制新的光杯。泛光版本的光杯需要使用橘皮杯，否则出光会严重黑心！！！
++ 光杯和玻璃：复用[飘落396](https://space.bilibili.com/694332529?spm_id_from=333.337.0.0)自己的PL-3产品的光杯和玻璃。可以在b站私信联系他购买。如果财力雄厚，也可以在淘宝[古洛玻璃](https://item.taobao.com/item.htm?abbucket=5&id=565284568813&loginBonus=1&mi_id=0000wv-jqoFGcrNCqc30MfUXbwNn-lrekjVJ7Rg5hL-v9zE&ns=1&priceTId=213e071b17872972475898593e122e&spm=a21n57.sem.item.1.484b39031VG9ZU&utparam=%7B%22aplus_abtest%22%3A%22c56a98303839f0a907a2dd318c9d184f%22%7D&xxc=taobaoSearch)让玻璃厂按照要求定做前部玻璃。并且联系淘宝[宏广照明](https://shop62447845.taobao.com/category.htm?spm=pc_detail.30350276.shop_block.dshopinfo.351f7dd6hhNBdb)按照项目机械部分文件夹中的[光杯尺寸图](光学相关文件/光杯尺寸图.jpg)定制新的光杯。泛光版本的光杯需要使用橘皮杯，否则出光会严重黑心！！！
 + 按钮组件：使用了东东海用在他们侧按大手电（如D8/D7等）的标准按钮组件。可以去[东东海淘宝店](https://item.taobao.com/item.htm?id=40440391322&mi_id=00002iDnYPVqSPszkWvuShzwaQt5A8NXLwuxSiSV2RAOOY8&spm=a21xtw.29978516.0.0&xxc=shop)以购买**F8B手电的按钮组件，包括胶皮**的方式联系客服并拍下改价。一个按钮大约6块RMB。
-+ 灯珠定位片：使用了夜巡老王的8080转10孔光杯的专用灯珠定位片。可以在夜巡老王店铺的[DIY配件链接](https://item.taobao.com/item.htm?id=667665406598&mi_id=0000aec4OKoYAF9KwSYj0EvlgX4lKQRyYMoP9Jm6rj7UClU&spm=a21n57.shop_search.0.0.3dc4TDFlTDFldB)联系老王拍下改价购买。单价约2RMB，一把手电需要10PCS。定位片图片可以参考光学文件夹中的[定位片样式图片](/%E5%85%89%E5%AD%A6%E7%9B%B8%E5%85%B3%E6%96%87%E4%BB%B6/%E5%AE%9A%E4%BD%8D%E7%89%87%E6%A0%B7%E5%BC%8F.jpg)。
++ 灯珠定位片：使用了夜巡老王的8080转10孔光杯的专用灯珠定位片。可以在夜巡老王店铺的[DIY配件链接](https://item.taobao.com/item.htm?id=667665406598&mi_id=0000aec4OKoYAF9KwSYj0EvlgX4lKQRyYMoP9Jm6rj7UClU&spm=a21n57.shop_search.0.0.3dc4TDFlTDFldB)联系老王拍下改价购买。单价约2RMB，一把手电需要10PCS。定位片图片可以参考光学文件夹中的[定位片样式图片](光学相关文件/定位片样式.jpg)。
 
 #### 玻璃定制参数
 
