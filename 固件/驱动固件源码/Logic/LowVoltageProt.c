@@ -6,7 +6,13 @@
 以及特殊功能挡位的低电量保护逻辑。并且实现驱动在极亮挡位下的自适应输入MPPT功能以
 及供LED管理器查询系统当前降档状态的查询功能。
 
-**	History: Initial Release
+**	History: 
+			  2026年12月18日 13:58   
+														 1.调整极亮自适应MPPT的保护逻辑，仅在MPPT成功尝试的
+														   极亮电流小于ECO模式时才触发跳档到ECO的逻辑。
+														 2.新增额外标志位记录跳档至ECO的动作并显示电池异常。
+
+				2025年12月20日 Initial Release
 **	
 *****************************************************************************/
 /****************************************************************************/
@@ -69,6 +75,7 @@
 /*	Local variable and Flag definitions('static')
 ****************************************************************************/
 static xdata unsigned char BattAlertTimer; //电池低电压告警处理
+static bit IsFallbackToECO=0;                //触发ECO保护
 static xdata unsigned char RampCurrentRiseAttmTIM; //无极调光恢复电流的计时器	
 static xdata unsigned char TurboStepDownPauseLVTIM=0;  //极亮低电量触发，降档至高亮后自动复位的计时器
 static unsigned char MPPTStepdownWaitTimer; //MPPT下调极亮等待的计时器
@@ -207,8 +214,12 @@ void TurboLVILIMProcess(void)
 		//在电流RampUp的过程中如果触发输入限流则立即将当前电流值设置为极亮限流
 		else if(CurrentBuf<QueryCurrentGearILED())
 			{
-			//输入电池电压接近满电说明电池无法支撑，关闭Power模式
-			if(BeforeRawBattVolt>13.5)IsPowerModeEnabled=0;
+			//输入电池电压接近满电且尝试的电流已经低于ECO模式，说明电池无法支撑，关闭Power模式
+			if(BeforeRawBattVolt>13.5&&CurrentBuf<CalcIREFValue(ECOTurboICCMAX))
+			  {
+        if(IsPowerModeEnabled)IsFallbackToECO=1;	 //当前是Power，触发警报提示电池放电不足				
+			  IsPowerModeEnabled=0;
+				}
 
 			//执行解除爬升的处理	
 			MPPTStepdownWaitTimer=8; //MPPT协商停止，等待1秒的消隐间隔之后再进行输入限流判断
@@ -285,7 +296,14 @@ void RampLowVoltHandler(void)
 StepDownReasonDef QuerySystemTurboILIMState(void)
 	{
 	//极亮没有开启，返回OFF State
-	if(CurrentMode->ModeIdx!=Mode_Turbo)return StepDown_OFF;
+	if(CurrentMode->ModeIdx!=Mode_Turbo)
+	  {
+		IsFallbackToECO=0; //复位标志位
+		return StepDown_OFF;
+		}
+	//电池太菜了满足不了Power模式导致驱动掉回去ECO，报警
+  if(IsFallbackToECO)return StepDown_BattAlert;		
+
 	//触发输入限流保护，指示输入限流激活	
 	if(TurboILIM<(IsPowerModeEnabled?InputMPPTAlertThershold:InputMPPTAlertThersholdECO))return StepDown_BattAlert;
 	//开启ECO模式，指示ECO模式激活

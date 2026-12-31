@@ -18,7 +18,7 @@ Xtern Ripper HyperFanDriver Ultra Edition(HFD Ultra)是一款全新设计的侧�
 ## 总体操作逻辑
 
 该风扇驱动同时具备无级调速和阶梯挡位调速可以随时选择。同时还具备双击一键全速功能。对于风扇的操作逻辑可以参考如下：
-![逻辑图](/img/FanOp2.png)
+![HFD Ultra V1.1 操作逻辑图](/img/FanOp2.png)
 
 对于图中的部分未详尽解释的特殊逻辑，则可参考如下内容：
 
