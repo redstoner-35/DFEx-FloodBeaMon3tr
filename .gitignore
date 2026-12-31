@@ -1,3 +1,6 @@
 # Keil uVision 编译缓存与中间产物（覆盖所有固件工程）
 固件/**/Listings/
 固件/**/Objects/
+
+# Altium Designer 预览缓存（覆盖所有 PCB 工程）
+PCB/**/__Previews/
